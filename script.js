@@ -2,7 +2,7 @@ var products = [
     {
         name: "Chocolate",
         price: 2,
-        quantity : 5,
+        quantity: 5,
         image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=400&q=80"
 
     },
@@ -36,12 +36,14 @@ var products = [
         quantity: 5,
         image: "https://images.unsplash.com/photo-1600271886742-f049cd5bba3f?auto=format&fit=crop&w=400&q=80"
     }
-
+    
 ]
+let message = document.getElementById("message");
 
 var machine = document.getElementById("machine");
-function renderProducts(){
-    products.forEach((product)=>{
+function renderProducts() {
+    machine.innerHTML = ""    
+    products.forEach((product) => {
         let card = document.createElement("div")
         card.className = "item-card"
         let img = document.createElement("img");
@@ -54,8 +56,12 @@ function renderProducts(){
         let quantity = document.createElement("p");
         quantity.innerText = "Quantity: " + product.quantity;
         let buyButton = document.createElement("button");
-        buyButton.innerText =  product.quantity > 0  ? "Buy" : "Out of Stock" 
+        buyButton.innerText = product.quantity > 0 ? "Buy" : "Out of Stock"
         buyButton.disabled = product.quantity <= 0
+        buyButton.onclick = function () {
+            buyItem(product.name);
+        };
+        console.log(product)
 
         card.appendChild(img);
         card.appendChild(name);
@@ -66,3 +72,18 @@ function renderProducts(){
     })
 }
 renderProducts()
+
+function buyItem(itemName) {
+    let product
+    for (let i = 0; i < products.length; i ++) {
+        if (products[i].name === itemName) {
+            product = products[i]
+            break
+
+        }
+    }
+    product.quantity--;
+    message.innerText = "You bought " + product.name + " for £" + product.price
+
+    renderProducts()
+}
